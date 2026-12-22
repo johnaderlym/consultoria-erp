@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Consultoría de sistemas y outsourcing ERP: SAP Business One, CONCAR, SISCONT y SARTSOFT sobre SQL Server y SAP HANA. Soporte técnico, funcional, migraciones e integraciones con SLA." />
+  <title>Consultoría ERP & Outsourcing | SAP Business One, CONCAR, SISCONT, SARTSOFT</title>
+
+  <!-- Carga opcional de Tailwind CSS con fallback nativo incluido para operar sin dependencias obligatorias -->
+  <script src="https://cdn.tailwindcss.com" defer></script>
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#070b14',
+            panel: '#0e1626',
+            cyanaccent: '#06b6d4',
+            electric: '#2563eb'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SISTEMA DE DISEÑO AUTOCONTENIDO (COMPATIBLE CROSS-BROWSER + FALLBACK)
+       ========================================================================== */
+    :root {
+      --bg-base: #070b14;
+      --bg-surface: #0d1524;
+      --bg-elevated: #121d33;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --cyan: #06b6d4;
+      --electric: #3b82f6;
+      --glow: rgba(6, 182, 212, 0.22);
+      --radius-lg: 1rem;
+      --radius-md: 0.75rem;
+      --max-w: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -10%, rgba(37, 99, 235, 0.24), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 85% 15%, rgba(6, 182, 212, 0.16), transparent 65%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container-exec {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+
+    .section-pad {
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    /* Grid sutil técnico de fondo */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, rgba(18, 29, 51, 0.88) 0%, rgba(11, 18, 32, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.75);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(6, 182, 212, 0.45);
+      box-shadow: 0 18px 42px -18px var(--glow);
+    }
+
+    .text-gradient {
+      background: linear-gradient(90deg, #e2e8f0 0%, #67e8f9 48%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.45rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, #06b6d4 0%, #2563eb 100%);
+      color: #ffffff;
+      border: 1px solid rgba(103, 232, 249, 0.35);
+      box-shadow: 0 10px 26px -8px rgba(37, 99, 235, 0.65);
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: rgba(15, 23, 42, 0.75);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(6, 182, 212, 0.6);
+      background: rgba(18, 29, 51, 0.95);
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #67e8f9;
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.32);
+    }
+
+    /* Tabla responsiva de matriz ERP */
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    .matrix-table th,
+    .matrix-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      vertical-align: top;
+    }
+
+    .matrix-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin: 0.1rem 0.15rem 0.1rem 0;
+    }
+
+    .chip-sql {
+      background: rgba(59, 130, 246, 0.16);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.32);
+    }
+
+    .chip-hana {
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      border: 1px solid rgba(6, 182, 212, 0.35);
+    }
+
+    /* Acordeón FAQ */
+    details.faq-item {
+      background: rgba(13, 21, 36, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.2rem;
+    }
+
+    details.faq-item[open] {
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Toast / Mensaje de estado sin alert() */
+    .toast-msg {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      z-index: 90;
+      max-width: 360px;
+      padding: 0.9rem 1.15rem;
+      border-radius: var(--radius-md);
+      background: #0f172a;
+      border: 1px solid rgba(6, 182, 212, 0.55);
+      color: #f8fafc;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      font-size: 0.88rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Menú móvil */
+    .mobile-drawer {
+      display: none;
+    }
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    /* Layout helpers para garantizar estética incluso si el CDN de Tailwind tarda o es bloqueado */
+    .grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1.25rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 1rem; }
+
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <!-- ======================================================================
+       HEADER / NAVEGACIÓN PRINCIPAL
+       ====================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md" style="background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148, 163, 184, 0.14);">
+    <div class="container-exec flex items-center justify-between py-3.5" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.9rem; padding-bottom:0.9rem;">
+      <a href="#top" class="flex items-center gap-3" style="display:flex; align-items:center; gap:0.7rem;">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10" style="width:40px; height:40px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.38);">
+          <!-- SVG inline minimalista -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7L12 3L20 7V17L12 21L4 17V7Z" stroke="#67e8f9" stroke-width="1.8"/>
+            <path d="M12 12L20 7M12 12V21M12 12L4 7" stroke="#60a5fa" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <div>
+          <div class="text-sm font-bold tracking-tight text-white" style="font-weight:700; font-size:0.95rem;">ERP CORE CONSULTING</div>
+          <div class="text-xs text-slate-400" style="font-size:0.74rem; color:#94a3b8;">SQL Server · SAP HANA · Outsourcing</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300" aria-label="Navegación principal" style="display:flex; align-items:center; gap:1.4rem; font-size:0.9rem;">
+        <a href="#matriz" class="hover:text-cyan-300 transition">Matriz ERP</a>
+        <a href="#alcance" class="hover:text-cyan-300 transition">Alcance</a>
+        <a href="#outsourcing" class="hover:text-cyan-300 transition">Outsourcing</a>
+        <a href="#metricas" class="hover:text-cyan-300 transition">Resultados</a>
+        <a href="#faq" class="hover:text-cyan-300 transition">FAQ</a>
+        <a href="#contacto" class="btn-primary" style="padding:0.55rem 1rem; font-size:0.85rem;">Solicitar diagnóstico</a>
+      </nav>
+
+      <button id="menuToggle" type="button" class="md:hidden btn-secondary" style="padding:0.5rem 0.75rem;" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="mobile-drawer border-t border-slate-800 bg-slate-950 px-5 py-4" style="border-top:1px solid rgba(148,163,184,0.14); padding:1rem 1.25rem;">
+      <div class="flex flex-col gap-3 text-sm" style="display:flex; flex-direction:column; gap:0.75rem;">
+        <a href="#matriz" class="mobile-link py-1">Matriz ERP & BD</a>
+        <a href="#alcance" class="mobile-link py-1">Alcance Técnico y Funcional</a>
+        <a href="#outsourcing" class="mobile-link py-1">Modelos de Outsourcing</a>
+        <a href="#metricas" class="mobile-link py-1">Casos y Métricas</a>
+        <a href="#faq" class="mobile-link py-1">Preguntas Frecuentes</a>
+        <a href="#contacto" class="mobile-link btn-primary mt-1">Agendar diagnóstico</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO PRINCIPAL
+         ==================================================================== -->
+    <section class="tech-grid relative overflow-hidden border-b border-slate-800/70" style="padding:4.5rem 0 4rem; border-bottom:1px solid rgba(148,163,184,0.14);">
+      <div class="container-exec">
+        <div class="max-w-4xl" style="max-width:56rem;">
+          <div class="badge-pill mb-5" style="margin-bottom:1.25rem;">
+            <span>●</span>
+            <span>Soporte Técnico & Funcional ERP · Continuidad Operativa</span>
+          </div>
+
+          <h1 class="text-gradient font-extrabold tracking-tight" style="font-size:clamp(2.1rem, 4.8vw, 3.65rem); line-height:1.1; font-weight:800; margin:0 0 1.25rem;">
+            Consultoría y Outsourcing ERP para SAP Business One, CONCAR, SISCONT y SARTSOFT
+          </h1>
+
+          <p class="text-slate-300" style="font-size:clamp(1rem, 1.7vw, 1.2rem); color:#cbd5e1; max-width:46rem; margin:0 0 2rem;">
+            Despliegues, migraciones, reportes gerenciales, integraciones y soporte bajo SLA sobre bases de datos <strong style="color:#fff;">SQL Server</strong> y <strong style="color:#67e8f9;">SAP HANA</strong>. Estabilidad contable, fiscal y operativa sin fricciones.
+          </p>
+
+          <div class="flex flex-wrap gap-3.5" style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-bottom:2.4rem;">
+            <a href="#contacto" class="btn-primary">Solicitar evaluación de entorno</a>
+            <a href="#outsourcing" class="btn-secondary">Ver modelos de outsourcing</a>
+            <button type="button" id="heroCopyBtn" class="btn-secondary" style="border-style:dashed;">Copiar brief rápido</button>
+          </div>
+
+          <!-- Cinta de confianza técnica -->
+          <div class="grid-4" style="margin-top:1rem;">
+            <div class="glass-card" style="padding:0.95rem 1.05rem;">
+              <div style="font-size:0.75rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Enterprise ERP</div>
+              <div style="font-weight:700; margin-top:0.2rem;">SAP Business One</div>
+              <div style="font-size:0.82rem; color:#94a3b8;">SQL Server & HANA</div>
+            </div>
+            <div class="glass-card" style="padding:0.95rem 1.05rem;">
+              <div style="font-size:0.75rem; color:#93c5fd; font-weight:700; text-transform:uppercase;">Contabilidad</div>
+              <div style="font-weight:700; margin-top:0.2rem;">CONCAR & SISCONT</div>
+              <div style="font-size:0.82rem; color:#94a3b8;">Cierres, anexos y SQL</div>
+            </div>
+            <div class="glass-card" style="padding:0.95rem 1.05rem;">
+              <div style="font-size:0.75rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Gestión Integral</div>
+              <div style="font-weight:700; margin-top:0.2rem;">SARTSOFT</div>
+              <div style="font-size:0.82rem; color:#94a3b8;">Operación y soporte</div>
+            </div>
+            <div class="glass-card" style="padding:0.95rem 1.05rem;">
+              <div style="font-size:0.75rem; color:#93c5fd; font-weight:700; text-transform:uppercase;">Esquema</div>
+              <div style="font-weight:700; margin-top:0.2rem;">Outsourcing SLA</div>
+              <div style="font-size:0.82rem; color:#94a3b8;">Bolsa, ticket o proyecto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MATRIZ DE ERPs Y BASES DE DATOS
+         ==================================================================== -->
+    <section id="matriz" class="section-pad">
+      <div class="container-exec">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-7" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.8rem;">
+          <div>
+            <span class="badge-pill">Matriz de Compatibilidad</span>
+            <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.35rem;">ERPs y Motores de Base de Datos</h2>
+            <p style="color:#94a3b8; max-width:42rem; margin:0;">Cobertura técnica y funcional adaptada al tamaño, normativa y arquitectura de su organización.</p>
+          </div>
+
+          <!-- Filtro interactivo -->
+          <div role="group" aria-label="Filtrar por motor de base de datos" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
+            <button type="button" class="filter-btn btn-primary" data-filter="all" style="padding:0.5rem 0.9rem; font-size:0.84rem;">Todos</button>
+            <button type="button" class="filter-btn btn-secondary" data-filter="sql" style="padding:0.5rem 0.9rem; font-size:0.84rem;">SQL Server</button>
+            <button type="button" class="filter-btn btn-secondary" data-filter="hana" style="padding:0.5rem 0.9rem; font-size:0.84rem;">SAP HANA</button>
+          </div>
+        </div>
+
+        <div class="glass-card" style="overflow-x:auto;">
+          <table class="matrix-table" aria-label="Matriz de sistemas ERP y bases de datos">
+            <thead>
+              <tr>
+                <th>Sistema / ERP</th>
+                <th>Motores BD</th>
+                <th>Enfoque Funcional</th>
+                <th>Alcance Técnico</th>
+                <th>Escenario Ideal</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody">
+              <tr data-db="sql hana">
+                <td>
+                  <div style="font-weight:700; color:#fff;">SAP Business One</div>
+                  <div style="font-size:0.8rem; color:#94a3b8;">ERP Corporativo</div>
+                </td>
+                <td>
+                  <span class="status-chip chip-sql">SQL Server</span>
+                  <span class="status-chip chip-hana">SAP HANA</span>
+                </td>
+                <td>Finanzas, compras, ventas, inventario, producción, CRM y localización.</td>
+                <td>Add-ons, Service Layer/DI API, Crystal Reports, SQL/HANA queries, optimización y upgrades.</td>
+                <td>Empresas en expansión que requieren trazabilidad multi-sociedad y analítica en tiempo real.</td>
+              </tr>
+              <tr data-db="sql">
+                <td>
+                  <div style="font-weight:700; color:#fff;">CONCAR</div>
+                  <div style="font-size:0.8rem; color:#94a3b8;">Contabilidad & Gestión</div>
+                </td>
+                <td>
+                  <span class="status-chip chip-sql">SQL Server</span>
+                </td>
+                <td>Contabilidad general, centros de costo, cuentas corrientes, libros y reportes tributarios.</td>
+                <td>Validación de consistencia, scripts de conciliación, migraciones de saldos y soporte de cierres.</td>
+                <td>Estudios contables y áreas financieras con alta exigencia en cierres mensuales y auditoría.</td>
+              </tr>
+              <tr data-db="sql">
+                <td>
+                  <div style="font-weight:700; color:#fff;">SISCONT</div>
+                  <div style="font-size:0.8rem; color:#94a3b8;">Sistema Contable</div>
+                </td>
+                <td>
+                  <span class="status-chip chip-sql">SQL Server</span>
+                </td>
+                <td>Registro contable, control de documentos, análisis de cuentas y estados financieros.</td>
+                <td>Mantenimiento de BD, respaldos/recuperación, exportación estructurada y resolución de incidencias.</td>
+                <td>Organizaciones que buscan continuidad operativa ágil y control fiscal confiable.</td>
+              </tr>
+              <tr data-db="sql">
+                <td>
+                  <div style="font-weight:700; color:#fff;">SARTSOFT</div>
+                  <div style="font-size:0.8rem; color:#94a3b8;">Gestión Empresarial</div>
+                </td>
+                <td>
+                  <span class="status-chip chip-sql">SQL Server</span>
+                </td>
+                <td>Procesos operativos, control comercial, almacenes y soporte administrativo.</td>
+                <td>Consultoría funcional, depuración de datos, reportes a medida y acompañamiento en cambios.</td>
+                <td>Equipos que necesitan estabilizar flujos diarios y reducir dependencia de soporte reactivo.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ALCANCE TÉCNICO Y FUNCIONAL
+         ==================================================================== -->
+    <section id="alcance" class="section-pad" style="background:rgba(13,21,36,0.45); border-top:1px solid rgba(148,163,184,0.1); border-bottom:1px solid rgba(148,163,184,0.1);">
+      <div class="container-exec">
+        <div style="max-width:44rem; margin-bottom:2.2rem;">
+          <span class="badge-pill">Doble Especialidad</span>
+          <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.4rem;">Alcance Técnico y Funcional</h2>
+          <p style="color:#94a3b8; margin:0;">Cerramos la brecha entre la operación contable/comercial y la ingeniería de datos.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card" style="padding:1.45rem;">
+            <div style="color:#67e8f9; font-weight:700; font-size:0.82rem; text-transform:uppercase;">01 · Despliegues y Migraciones</div>
+            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Implementación y Transición</h3>
+            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
+              <li>Levantamiento de procesos y parametrización inicial.</li>
+              <li>Migración controlada de maestros, saldos y anexos.</li>
+              <li>Pruebas UAT, capacitación clave y salida en vivo (Go-Live).</li>
+            </ul>
+          </article>
+
+          <article class="glass-card" style="padding:1.45rem;">
+            <div style="color:#93c5fd; font-weight:700; font-size:0.82rem; text-transform:uppercase;">02 · BI, Reportes e Integraciones</div>
+            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Datos Confiables y Conectividad</h3>
+            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
+              <li>Consultas optimizadas en T-SQL y vistas/procedimientos HANA.</li>
+              <li>Layouts, tableros gerenciales y conciliaciones automáticas.</li>
+              <li>Integraciones con CRM, e-commerce, facturación o portales.</li>
+            </ul>
+          </article>
+
+          <article class="glass-card" style="padding:1.45rem;">
+            <div style="color:#67e8f9; font-weight:700; font-size:0.82rem; text-transform:uppercase;">03 · Administración y SLA</div>
+            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Soporte Continuo y Tuning</h3>
+            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
+              <li>Monitoreo de bloqueos, índices, planes de ejecución y espacio.</li>
+              <li>Políticas de respaldo, pruebas de restauración y hardening.</li>
+              <li>Acuerdos de nivel de servicio (SLA) por criticidad.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         MODELOS DE OUTSOURCING
+         ==================================================================== -->
+    <section id="outsourcing" class="section-pad">
+      <div class="container-exec">
+        <div style="max-width:46rem; margin-bottom:2.2rem;">
+          <span class="badge-pill">Esquemas Flexibles</span>
+          <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.4rem;">Modelos de Outsourcing</h2>
+          <p style="color:#94a3b8; margin:0;">Contratación transparente alineada a su presupuesto, estacionalidad de cierres y complejidad técnica.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="glass-card" style="padding:1.6rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Continuidad Mensual</div>
+              <h3 style="font-size:1.35rem; font-weight:800; margin:0.35rem 0 0.6rem;">Bolsa de Horas</h3>
+              <p style="color:#cbd5e1; font-size:0.93rem;">Ideal para soporte recurrente, mejoras evolutivas, reportes y refuerzo en cierres contables.</p>
+              <ul style="margin:1rem 0 1.5rem; padding-left:1.1rem; color:#94a3b8; font-size:0.9rem; display:grid; gap:0.45rem;">
+                <li>Priorización por SLA acordado.</li>
+                <li>Reporte mensual de horas y entregables.</li>
+                <li>Acceso técnico + funcional en un solo frente.</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary select-model" data-model="Bolsa de horas" style="width:100%;">Consultar Bolsa de Horas</button>
+          </div>
+
+          <div class="glass-card" style="padding:1.6rem; display:flex; flex-direction:column; justify-content:space-between; border-color:rgba(6,182,212,0.55);">
+            <div>
+              <div style="font-size:0.8rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Respuesta Puntual</div>
+              <h3 style="font-size:1.35rem; font-weight:800; margin:0.35rem 0 0.6rem;">Soporte por Ticket</h3>
+              <p style="color:#cbd5e1; font-size:0.93rem;">Solución ágil para incidencias específicas, errores de contabilización, bloqueos SQL o consultas puntuales.</p>
+              <ul style="margin:1rem 0 1.5rem; padding-left:1.1rem; color:#94a3b8; font-size:0.9rem; display:grid; gap:0.45rem;">
+                <li>Sin compromiso mensual fijo.</li>
+                <li>Diagnóstico de causa raíz documentado.</li>
+                <li>Recomendación preventiva post-incidente.</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-primary select-model" data-model="Soporte por ticket" style="width:100%;">Solicitar Ticket</button>
+          </div>
+
+          <div class="glass-card" style="padding:1.6rem; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.8rem; color:#93c5fd; font-weight:700; text-transform:uppercase;">Alcance Definido</div>
+              <h3 style="font-size:1.35rem; font-weight:800; margin:0.35rem 0 0.6rem;">Proyecto Cerrado</h3>
+              <p style="color:#cbd5e1; font-size:0.93rem;">Migraciones de servidor, upgrades, implementaciones modulares o desarrollos de integración con hitos claros.</p>
+              <ul style="margin:1rem 0 1.5rem; padding-left:1.1rem; color:#94a3b8; font-size:0.9rem; display:grid; gap:0.45rem;">
+                <li>Cronograma, entregables y criterios de aceptación.</li>
+                <li>Pruebas integrales y traspaso técnico.</li>
+                <li>Ventana de estabilización post-salida.</li>
+              </ul>
+            </div>
+            <button type="button" class="btn-secondary select-model" data-model="Proyecto cerrado" style="width:100%;">Cotizar Proyecto</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CASOS Y MÉTRICAS DE REFERENCIA (ILUSTRATIVAS)
+         ==================================================================== -->
+    <section id="metricas" class="section-pad" style="background:rgba(13,21,36,0.45); border-top:1px solid rgba(148,163,184,0.1); border-bottom:1px solid rgba(148,163,184,0.1);">
+      <div class="container-exec">
+        <div class="flex flex-wrap items-end justify-between gap-3 mb-7" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:0.75rem; margin-bottom:1.8rem;">
+          <div>
+            <span class="badge-pill">Indicadores de Referencia</span>
+            <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.35rem;">Impacto Operativo Esperado</h2>
+          </div>
+          <p style="font-size:0.82rem; color:#94a3b8; margin:0;">* Métricas referenciales/ilustrativas sujetas a auditoría inicial del entorno.</p>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:2rem; font-weight:800; color:#67e8f9;">-45%</div>
+            <div style="font-weight:700; margin-top:0.2rem;">Tiempo en reportes críticos</div>
+            <div style="font-size:0.84rem; color:#94a3b8;">Mediante tuning SQL/HANA y vistas materializadas.</div>
+          </div>
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:2rem; font-weight:800; color:#93c5fd;">99.5%+</div>
+            <div style="font-weight:700; margin-top:0.2rem;">Disponibilidad objetivo SLA</div>
+            <div style="font-size:0.84rem; color:#94a3b8;">Monitoreo preventivo y respaldos verificados.</div>
+          </div>
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:2rem; font-weight:800; color:#67e8f9;">2x</div>
+            <div style="font-weight:700; margin-top:0.2rem;">Agilidad en cierres</div>
+            <div style="font-size:0.84rem; color:#94a3b8;">Conciliaciones estandarizadas en ERP contables.</div>
+          </div>
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:2rem; font-weight:800; color:#93c5fd;">0</div>
+            <div style="font-weight:700; margin-top:0.2rem;">Silos técnico-funcionales</div>
+            <div style="font-size:0.84rem; color:#94a3b8;">Un solo interlocutor para BD, código y negocio.</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:0.78rem; color:#67e8f9; font-weight:700;">ESCENARIO REFERENCIAL · SAP B1 + HANA</div>
+            <h3 style="font-size:1.08rem; font-weight:700; margin:0.3rem 0 0.45rem;">Depuración de cuellos de botella en operación multi-almacén</h3>
+            <p style="margin:0; color:#cbd5e1; font-size:0.9rem;">Revisión de consultas pesadas, estandarización de add-ons/interfaces y validación de saldos para evitar bloqueos en horas pico.</p>
+          </div>
+          <div class="glass-card" style="padding:1.35rem;">
+            <div style="font-size:0.78rem; color:#93c5fd; font-weight:700;">ESCENARIO REFERENCIAL · CONCAR / SISCONT / SARTSOFT</div>
+            <h3 style="font-size:1.08rem; font-weight:700; margin:0.3rem 0 0.45rem;">Estabilización de cierres y migración controlada sobre SQL Server</h3>
+            <p style="margin:0; color:#cbd5e1; font-size:0.9rem;">Checklist de integridad contable, scripts de conciliación auditables y plan de contingencia antes de ventanas de cierre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FAQ BREVE
+         ==================================================================== -->
+    <section id="faq" class="section-pad">
+      <div class="container-exec" style="max-width:56rem;">
+        <span class="badge-pill">Resolución Rápida</span>
+        <h2 style="font-size:clamp(1.6rem, 3vw, 2.2rem); font-weight:800; margin:0.65rem 0 1.4rem;">Preguntas Frecuentes</h2>
+
+        <div style="display:grid; gap:0.85rem;">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Trabajan de forma remota, presencial o híbrida?</span>
+              <span style="color:#67e8f9;">+</span>
+            </summary>
+            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">Ambos esquemas son posibles. El soporte diario, tuning y desarrollo suelen ejecutarse de forma remota segura; las visitas presenciales se coordinan para arranques, auditorías o hitos críticos.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Pueden asumir soporte sobre un ERP ya implementado por terceros?</span>
+              <span style="color:#67e8f9;">+</span>
+            </summary>
+            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">Sí. Se realiza un relevamiento inicial de bases de datos, permisos, scripts, reportes y pendientes para establecer una línea base antes de operar bajo SLA.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo se protege la confidencialidad de la información contable y de BD?</span>
+              <span style="color:#67e8f9;">+</span>
+            </summary>
+            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">Mediante NDA, accesos con principio de mínimo privilegio, trazabilidad de cambios y entornos de pruebas cuando el alcance lo requiere.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué información conviene tener lista para cotizar?</span>
+              <span style="color:#67e8f9;">+</span>
+            </summary>
+            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">ERP actual, versión y motor (SQL Server o HANA), número aproximado de usuarios, urgencia y si busca soporte continuo o proyecto puntual.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CONTACTO DIRECTO + GENERADOR / COPIADOR DE RESUMEN
+         ==================================================================== -->
+    <section id="contacto" class="section-pad" style="background:rgba(13,21,36,0.55); border-top:1px solid rgba(148,163,184,0.14);">
+      <div class="container-exec">
+        <div class="grid-2" style="gap:1.8rem; align-items:start;">
+          <div>
+            <span class="badge-pill">Contacto Directo</span>
+            <h2 style="font-size:clamp(1.6rem, 3vw, 2.3rem); font-weight:800; margin:0.65rem 0 0.5rem;">Cuéntenos su entorno ERP</h2>
+            <p style="color:#cbd5e1; margin:0 0 1.4rem;">Complete los datos clave para armar un resumen estructurado, enviarlo por correo o abrir WhatsApp con el requerimiento listo.</p>
+
+            <div class="glass-card" style="padding:1.25rem; display:grid; gap:0.75rem; font-size:0.9rem;">
+              <div>
+                <span style="color:#94a3b8;">Correo de contacto:</span><br />
+                <a id="mailLink" href="mailto:johnaderlym@gmail.com?subject=Consulta%20ERP%20y%20Outsourcing" style="color:#67e8f9; font-weight:600;">johnaderlym@gmail.com</a>
+              </div>
+              <div>
+                <span style="color:#94a3b8;">Canal rápido:</span><br />
+                <a id="waLink" href="https://wa.me/51991112616?text=Hola%2C%20quisiera%20evaluar%20servicios%20de%20consultor%C3%ADa%20ERP." target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:600;">WhatsApp Directo: +51 991 112 616</a>
+              </div>
+              <div style="padding-top:0.45rem; border-top:1px solid rgba(148,163,184,0.14); font-size:0.82rem; color:#94a3b8;">
+                <strong>Alojamiento gratuito recomendado:</strong> Publique este archivo único como <code>index.html</code> en <strong>GitHub Pages</strong> o <strong>Cloudflare Pages</strong> sin costos de servidor ni base de datos.
+              </div>
+            </div>
+          </div>
+
+          <form id="briefForm" class="glass-card" style="padding:1.5rem; display:grid; gap:0.95rem;" novalidate>
+            <div class="grid-2" style="gap:0.85rem;">
+              <div>
+                <label for="nombre" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Nombre / Empresa *</label>
+                <input id="nombre" name="nombre" type="text" required placeholder="Ej. Valeria Mendoza · Grupo Norte" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);" />
+              </div>
+              <div>
+                <label for="erp" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Sistema ERP principal</label>
+                <select id="erp" name="erp" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);">
+                  <option value="SAP Business One">SAP Business One</option>
+                  <option value="CONCAR">CONCAR</option>
+                  <option value="SISCONT">SISCONT</option>
+                  <option value="SARTSOFT">SARTSOFT</option>
+                  <option value="Entorno mixto (varios ERP)">Entorno mixto (varios ERP)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" style="gap:0.85rem;">
+              <div>
+                <label for="bd" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Base de datos</label>
+                <select id="bd" name="bd" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);">
+                  <option value="SQL Server">SQL Server</option>
+                  <option value="SAP HANA">SAP HANA</option>
+                  <option value="SQL Server + SAP HANA">SQL Server + SAP HANA</option>
+                  <option value="Por confirmar">Por confirmar</option>
+                </select>
+              </div>
+              <div>
+                <label for="modelo" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Modelo de outsourcing</label>
+                <select id="modelo" name="modelo" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);">
+                  <option value="Bolsa de horas">Bolsa de horas</option>
+                  <option value="Soporte por ticket">Soporte por ticket</option>
+                  <option value="Proyecto cerrado">Proyecto cerrado</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="detalle" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Necesidad técnica o funcional *</label>
+              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej. Optimización de consultas, migración de servidor, soporte en cierres contables o integración..." style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25); resize:vertical;"></textarea>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
+              <button type="submit" class="btn-primary" style="flex:1 1 180px;">Enviar por correo</button>
+              <button type="button" id="waSendBtn" class="btn-secondary" style="flex:1 1 160px;">Enviar por WhatsApp</button>
+              <button type="button" id="copySummaryBtn" class="btn-secondary" style="flex:1 1 160px;">Copiar resumen</button>
+            </div>
+
+            <p id="formFeedback" role="status" style="margin:0; font-size:0.85rem; color:#67e8f9; min-height:1.2rem;"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer style="border-top:1px solid rgba(148,163,184,0.14); padding:1.6rem 0; background:#050810;">
+    <div class="container-exec flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; font-size:0.82rem; color:#94a3b8;">
+      <div>ERP Core Consulting · SAP Business One, CONCAR, SISCONT, SARTSOFT · SQL Server &amp; SAP HANA</div>
+      <div>Hosting estático recomendado: GitHub Pages / Cloudflare Pages (sin costo base)</div>
+    </div>
+  </footer>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Configuración editable del consultor
+      const CONTACT_CONFIG = {
+        email: 'johnaderlym@gmail.com',
+        whatsappNumber: '51991112616' // Formato internacional sin '+' ni espacios
+      };
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = message;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      // Menú móvil
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileMenu.querySelectorAll('.mobile-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            menuToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Filtro de matriz ERP por base de datos
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const matrixRows = document.querySelectorAll('#matrixBody tr');
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach(function (b) {
+            b.className = 'filter-btn btn-secondary';
+            b.style.padding = '0.5rem 0.9rem';
+            b.style.fontSize = '0.84rem';
+          });
+          btn.className = 'filter-btn btn-primary';
+          btn.style.padding = '0.5rem 0.9rem';
+          btn.style.fontSize = '0.84rem';
+
+          matrixRows.forEach(function (row) {
+            const dbs = (row.getAttribute('data-db') || '').split(' ');
+            const match = filter === 'all' || dbs.indexOf(filter) !== -1;
+            row.style.display = match ? '' : 'none';
+          });
+        });
+      });
+
+      // Selección de modelo de outsourcing -> lleva al formulario y preselecciona
+      const modeloSelect = document.getElementById('modelo');
+      document.querySelectorAll('.select-model').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const model = btn.getAttribute('data-model');
+          if (modeloSelect && model) {
+            modeloSelect.value = model;
+          }
+          const contactSection = document.getElementById('contacto');
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          showToast('Modelo seleccionado: ' + model);
+        });
+      });
+
+      // Construcción de resumen de requerimiento
+      function buildSummary() {
+        const nombre = (document.getElementById('nombre').value || 'No especificado').trim();
+        const erp = document.getElementById('erp').value;
+        const bd = document.getElementById('bd').value;
+        const modelo = document.getElementById('modelo').value;
+        const detalle = (document.getElementById('detalle').value || 'Evaluación general de entorno ERP.').trim();
+
+        return [
+          'SOLICITUD DE CONSULTORÍA / OUTSOURCING ERP',
+          'Contacto: ' + nombre,
+          'ERP: ' + erp,
+          'Base de datos: ' + bd,
+          'Modelo: ' + modelo,
+          'Detalle: ' + detalle
+        ].join('\n');
+      }
+
+      function copyTextSafe(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast('Resumen copiado al portapapeles.');
+            }).catch(function () {
+              fallbackCopy(text);
+            });
+          } else {
+            fallbackCopy(text);
+          }
+        } catch (err) {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Resumen copiado al portapapeles.');
+        } catch (e) {
+          showToast('No se pudo copiar automáticamente.');
+        }
+      }
+
+      const heroCopyBtn = document.getElementById('heroCopyBtn');
+      if (heroCopyBtn) {
+        heroCopyBtn.addEventListener('click', function () {
+          copyTextSafe('Consulta ERP & Outsourcing: SAP Business One, CONCAR, SISCONT, SARTSOFT sobre SQL Server / SAP HANA.');
+        });
+      }
+
+      const copySummaryBtn = document.getElementById('copySummaryBtn');
+      if (copySummaryBtn) {
+        copySummaryBtn.addEventListener('click', function () {
+          copyTextSafe(buildSummary());
+        });
+      }
+
+      // Envío por correo (mailto)
+      const briefForm = document.getElementById('briefForm');
+      const feedbackEl = document.getElementById('formFeedback');
+      if (briefForm) {
+        briefForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const nombre = document.getElementById('nombre').value.trim();
+          const detalle = document.getElementById('detalle').value.trim();
+
+          if (!nombre || !detalle) {
+            if (feedbackEl) feedbackEl.textContent = 'Complete su nombre/empresa y el detalle del requerimiento.';
+            showToast('Revise los campos obligatorios.');
+            return;
+          }
+
+          const summary = buildSummary();
+          const subject = encodeURIComponent('Consulta ERP (' + document.getElementById('erp').value + ') - ' + nombre);
+          const body = encodeURIComponent(summary);
+          window.location.href = 'mailto:' + CONTACT_CONFIG.email + '?subject=' + subject + '&body=' + body;
+
+          if (feedbackEl) feedbackEl.textContent = 'Resumen preparado para su cliente de correo.';
+          showToast('Abriendo cliente de correo...');
+        });
+      }
+
+      // Envío por WhatsApp
+      const waSendBtn = document.getElementById('waSendBtn');
+      if (waSendBtn) {
+        waSendBtn.addEventListener('click', function () {
+          const text = encodeURIComponent(buildSummary());
+          const url = 'https://wa.me/' + CONTACT_CONFIG.whatsappNumber + '?text=' + text;
+          window.open(url, '_blank', 'noopener,noreferrer');
+          showToast('Preparando mensaje de WhatsApp.');
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
