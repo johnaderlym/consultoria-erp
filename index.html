@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Consultoría de sistemas y outsourcing ERP: SAP Business One, CONCAR, SISCONT y SARTSOFT sobre SQL Server y SAP HANA. Soporte técnico, funcional, migraciones e integraciones con SLA." />
-  <title>Consultoría ERP & Outsourcing | SAP Business One, CONCAR, SISCONT, SARTSOFT</title>
+  <meta name="description" content="Consultoría, auditoría de TI e implementación y soporte de SAP Business One." />
+  <title>Systems AD Partners | ERP, SAP Business One y consultoría de TI</title>
 
   <!-- Carga opcional de Tailwind CSS con fallback nativo incluido para operar sin dependencias obligatorias -->
   <script src="https://cdn.tailwindcss.com" defer></script>
@@ -298,7 +298,37 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
     }
-  </style>
+  
+    section[id]{scroll-margin-top:84px}
+    .nav-desk{display:none;align-items:center;gap:1.3rem;font-size:.9rem}
+    .nav-desk a[aria-current]{color:#67e8f9;box-shadow:0 2px 0 #06b6d4}
+    @media(min-width:1024px){.nav-desk{display:flex}#menuToggle{display:none!important}#mobileMenu{display:none!important}}
+    .brand img{height:48px;width:auto;max-width:220px}
+    .h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.18;margin:0 0 1rem}
+    .about{background:#eef4fb;color:#0f1b30}
+    .about blockquote{margin:0 0 1.5rem;font-size:clamp(1.25rem,2.4vw,1.75rem);line-height:1.4;border-left:5px solid #2563eb;padding-left:1.2rem}
+    .years{background:linear-gradient(140deg,#0b2a5b,#0e7490);color:#fff;border-radius:2rem .5rem 2rem .5rem;padding:2rem;box-shadow:0 24px 48px -24px #0b2a5b}
+    .years b{display:block;font-size:5rem;line-height:1}
+    .split{display:grid;gap:2rem;align-items:center}
+    @media(min-width:900px){.split{grid-template-columns:1.6fr 1fr}}
+    .tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:2rem 0 1rem}
+    .tabs button{cursor:pointer;font-weight:600;padding:.65rem 1.1rem;border-radius:999px;border:1px solid #7c93b5;background:transparent}
+    .tabs button[aria-pressed=true]{background:#2563eb;border-color:#2563eb;color:#fff}
+    .panel{border-radius:1rem;padding:1.4rem;min-height:6rem}
+    .about .panel{background:#fff;box-shadow:0 14px 30px -20px #0b2a5b}
+    .svc{padding:1.4rem}
+    .svc h3{margin:0 0 .5rem;font-size:1.15rem;color:#67e8f9}
+    .svc p{color:#cbd5e1;margin:0 0 1rem}
+    .svc:hover{transform:translateY(-4px)}
+    .method .panel{background:var(--bg-elevated);border:1px solid var(--border-subtle)}
+    .method .tabs button{border-radius:.6rem;flex:1 1 9rem}
+    :focus-visible{outline:3px solid #22d3ee;outline-offset:2px}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .panel{white-space:pre-line}
+.mods{columns:3 220px;margin:0 0 1.2rem;padding-left:1.1rem;color:#e2e8f0}
+.reto{background:#fff;border-radius:.8rem;margin:.7rem 0;padding:1rem 1.2rem;border-left:5px solid #2563eb;box-shadow:0 12px 26px -20px #0b2a5b}
+.reto summary{cursor:pointer;font-weight:700}
+</style>
 </head>
 <body>
   <!-- ======================================================================
@@ -306,28 +336,12 @@
        ====================================================================== -->
   <header class="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md" style="background: rgba(7, 11, 20, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(148, 163, 184, 0.14);">
     <div class="container-exec flex items-center justify-between py-3.5" style="display:flex; align-items:center; justify-content:space-between; padding-top:0.9rem; padding-bottom:0.9rem;">
-      <a href="#top" class="flex items-center gap-3" style="display:flex; align-items:center; gap:0.7rem;">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10" style="width:40px; height:40px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center; background:rgba(6,182,212,0.12); border:1px solid rgba(6,182,212,0.38);">
-          <!-- SVG inline minimalista -->
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7L12 3L20 7V17L12 21L4 17V7Z" stroke="#67e8f9" stroke-width="1.8"/>
-            <path d="M12 12L20 7M12 12V21M12 12L4 7" stroke="#60a5fa" stroke-width="1.6"/>
-          </svg>
-        </span>
-        <div>
-          <div class="text-sm font-bold tracking-tight text-white" style="font-weight:700; font-size:0.95rem;">ERP CORE CONSULTING</div>
-          <div class="text-xs text-slate-400" style="font-size:0.74rem; color:#94a3b8;">SQL Server · SAP HANA · Outsourcing</div>
-        </div>
+      <a href="#top" class="brand" style="display:flex;align-items:center;gap:.7rem">
+        <img src="logo.png" alt="Systems AD Partners" onerror="this.hidden=true;this.nextElementSibling.hidden=false">
+        <strong hidden style="font-size:1.05rem">Systems AD <span style="color:#67e8f9">Partners</span></strong>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-300" aria-label="Navegación principal" style="display:flex; align-items:center; gap:1.4rem; font-size:0.9rem;">
-        <a href="#matriz" class="hover:text-cyan-300 transition">Matriz ERP</a>
-        <a href="#alcance" class="hover:text-cyan-300 transition">Alcance</a>
-        <a href="#outsourcing" class="hover:text-cyan-300 transition">Outsourcing</a>
-        <a href="#metricas" class="hover:text-cyan-300 transition">Resultados</a>
-        <a href="#faq" class="hover:text-cyan-300 transition">FAQ</a>
-        <a href="#contacto" class="btn-primary" style="padding:0.55rem 1rem; font-size:0.85rem;">Solicitar diagnóstico</a>
-      </nav>
+      <nav class="nav-desk" aria-label="Navegación principal"><a href="#nosotros">Nosotros</a><a href="#servicios">Servicios</a><a href="#metodo">Cómo trabajamos</a><a href="#reto">Retos que resolvemos</a><a href="#outsourcing">Outsourcing</a><a href="#faq">FAQ</a><a href="#contacto" class="btn-primary" style="padding:.55rem 1rem">Contáctanos</a></nav>
 
       <button id="menuToggle" type="button" class="md:hidden btn-secondary" style="padding:0.5rem 0.75rem;" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menú">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -337,14 +351,7 @@
     </div>
 
     <div id="mobileMenu" class="mobile-drawer border-t border-slate-800 bg-slate-950 px-5 py-4" style="border-top:1px solid rgba(148,163,184,0.14); padding:1rem 1.25rem;">
-      <div class="flex flex-col gap-3 text-sm" style="display:flex; flex-direction:column; gap:0.75rem;">
-        <a href="#matriz" class="mobile-link py-1">Matriz ERP & BD</a>
-        <a href="#alcance" class="mobile-link py-1">Alcance Técnico y Funcional</a>
-        <a href="#outsourcing" class="mobile-link py-1">Modelos de Outsourcing</a>
-        <a href="#metricas" class="mobile-link py-1">Casos y Métricas</a>
-        <a href="#faq" class="mobile-link py-1">Preguntas Frecuentes</a>
-        <a href="#contacto" class="mobile-link btn-primary mt-1">Agendar diagnóstico</a>
-      </div>
+      <div class="flex flex-col gap-3 text-sm" style="display:flex; flex-direction:column; gap:0.75rem;"><a href="#nosotros" class="mobile-link py-1">Nosotros</a><a href="#servicios" class="mobile-link py-1">Servicios</a><a href="#metodo" class="mobile-link py-1">Cómo trabajamos</a><a href="#reto" class="mobile-link py-1">Retos que resolvemos</a><a href="#outsourcing" class="mobile-link py-1">Outsourcing</a><a href="#faq" class="mobile-link py-1">FAQ</a><a href="#contacto" class="mobile-link btn-primary">Contáctanos</a></div>
     </div>
   </header>
 
@@ -357,186 +364,101 @@
         <div class="max-w-4xl" style="max-width:56rem;">
           <div class="badge-pill mb-5" style="margin-bottom:1.25rem;">
             <span>●</span>
-            <span>Soporte Técnico & Funcional ERP · Continuidad Operativa</span>
+            <span>Consultoría · Auditoría de TI · SAP Business One</span>
           </div>
 
-          <h1 class="text-gradient font-extrabold tracking-tight" style="font-size:clamp(2.1rem, 4.8vw, 3.65rem); line-height:1.1; font-weight:800; margin:0 0 1.25rem;">
-            Consultoría y Outsourcing ERP para SAP Business One, CONCAR, SISCONT y SARTSOFT
-          </h1>
-
-          <p class="text-slate-300" style="font-size:clamp(1rem, 1.7vw, 1.2rem); color:#cbd5e1; max-width:46rem; margin:0 0 2rem;">
-            Despliegues, migraciones, reportes gerenciales, integraciones y soporte bajo SLA sobre bases de datos <strong style="color:#fff;">SQL Server</strong> y <strong style="color:#67e8f9;">SAP HANA</strong>. Estabilidad contable, fiscal y operativa sin fricciones.
-          </p>
+          <h1 class="text-gradient" style="font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.08;font-weight:800;margin:0 0 1.25rem">Claridad para decidir, control para crecer</h1>
+<p style="font-size:1.15rem;color:#cbd5e1;max-width:44rem;margin:0 0 2rem">Implementamos SAP Business One, auditamos sus sistemas y lo acompañamos para que la tecnología responda a su negocio.</p>
 
           <div class="flex flex-wrap gap-3.5" style="display:flex; flex-wrap:wrap; gap:0.85rem; margin-bottom:2.4rem;">
             <a href="#contacto" class="btn-primary">Solicitar evaluación de entorno</a>
             <a href="#outsourcing" class="btn-secondary">Ver modelos de outsourcing</a>
-            <button type="button" id="heroCopyBtn" class="btn-secondary" style="border-style:dashed;">Copiar brief rápido</button>
+            
           </div>
 
-          <!-- Cinta de confianza técnica -->
-          <div class="grid-4" style="margin-top:1rem;">
-            <div class="glass-card" style="padding:0.95rem 1.05rem;">
-              <div style="font-size:0.75rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Enterprise ERP</div>
-              <div style="font-weight:700; margin-top:0.2rem;">SAP Business One</div>
-              <div style="font-size:0.82rem; color:#94a3b8;">SQL Server & HANA</div>
-            </div>
-            <div class="glass-card" style="padding:0.95rem 1.05rem;">
-              <div style="font-size:0.75rem; color:#93c5fd; font-weight:700; text-transform:uppercase;">Contabilidad</div>
-              <div style="font-weight:700; margin-top:0.2rem;">CONCAR & SISCONT</div>
-              <div style="font-size:0.82rem; color:#94a3b8;">Cierres, anexos y SQL</div>
-            </div>
-            <div class="glass-card" style="padding:0.95rem 1.05rem;">
-              <div style="font-size:0.75rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Gestión Integral</div>
-              <div style="font-weight:700; margin-top:0.2rem;">SARTSOFT</div>
-              <div style="font-size:0.82rem; color:#94a3b8;">Operación y soporte</div>
-            </div>
-            <div class="glass-card" style="padding:0.95rem 1.05rem;">
-              <div style="font-size:0.75rem; color:#93c5fd; font-weight:700; text-transform:uppercase;">Esquema</div>
-              <div style="font-weight:700; margin-top:0.2rem;">Outsourcing SLA</div>
-              <div style="font-size:0.82rem; color:#94a3b8;">Bolsa, ticket o proyecto</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+          <div class="grid-3"><div class="glass-card" style="padding:1rem"><div style="font-weight:700">SAP Business One</div><div style="font-size:.85rem;color:#94a3b8">Implementación, soporte y capacitación</div></div><div class="glass-card" style="padding:1rem"><div style="font-weight:700">Auditoría de TI</div><div style="font-size:.85rem;color:#94a3b8">Riesgos, accesos, datos y continuidad</div></div><div class="glass-card" style="padding:1rem"><div style="font-weight:700">Consultoría</div><div style="font-size:.85rem;color:#94a3b8">Procesos y sistemas alineados</div></div></div>
+</div>
+</section>
 
     <!-- ====================================================================
          MATRIZ DE ERPs Y BASES DE DATOS
          ==================================================================== -->
-    <section id="matriz" class="section-pad">
+    <section id="nosotros" class="section-pad about">
       <div class="container-exec">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7" style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.8rem;">
+        <h2 class="h2">Nosotros</h2>
+        <div class="split">
           <div>
-            <span class="badge-pill">Matriz de Compatibilidad</span>
-            <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.35rem;">ERPs y Motores de Base de Datos</h2>
-            <p style="color:#94a3b8; max-width:42rem; margin:0;">Cobertura técnica y funcional adaptada al tamaño, normativa y arquitectura de su organización.</p>
+            <blockquote>Los sistemas se implementan una vez. La confianza se construye todos los días.</blockquote>
+            <p>No llegamos para instalar y marcharnos. Somos una firma basada en relaciones: entendemos su negocio, respondemos por lo que entregamos y crecemos cuando nuestros clientes crecen.</p><p><strong>Contamos con consultores con más de 15 años de experiencia en implementaciones y soporte de ERP como SAP Business One.</strong></p>
           </div>
-
-          <!-- Filtro interactivo -->
-          <div role="group" aria-label="Filtrar por motor de base de datos" style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-            <button type="button" class="filter-btn btn-primary" data-filter="all" style="padding:0.5rem 0.9rem; font-size:0.84rem;">Todos</button>
-            <button type="button" class="filter-btn btn-secondary" data-filter="sql" style="padding:0.5rem 0.9rem; font-size:0.84rem;">SQL Server</button>
-            <button type="button" class="filter-btn btn-secondary" data-filter="hana" style="padding:0.5rem 0.9rem; font-size:0.84rem;">SAP HANA</button>
-          </div>
+          <div class="years"><b>+15</b>años implementando y dando soporte a ERP como SAP Business One.</div>
         </div>
+        <div class="tabs" role="group" aria-label="Rubros">
+          <button type="button" aria-pressed="true" data-t="Miles de artículos, varias unidades de medida y precios que cambian seguido.
 
-        <div class="glass-card" style="overflow-x:auto;">
-          <table class="matrix-table" aria-label="Matriz de sistemas ERP y bases de datos">
-            <thead>
-              <tr>
-                <th>Sistema / ERP</th>
-                <th>Motores BD</th>
-                <th>Enfoque Funcional</th>
-                <th>Alcance Técnico</th>
-                <th>Escenario Ideal</th>
-              </tr>
-            </thead>
-            <tbody id="matrixBody">
-              <tr data-db="sql hana">
-                <td>
-                  <div style="font-weight:700; color:#fff;">SAP Business One</div>
-                  <div style="font-size:0.8rem; color:#94a3b8;">ERP Corporativo</div>
-                </td>
-                <td>
-                  <span class="status-chip chip-sql">SQL Server</span>
-                  <span class="status-chip chip-hana">SAP HANA</span>
-                </td>
-                <td>Finanzas, compras, ventas, inventario, producción, CRM y localización.</td>
-                <td>Add-ons, Service Layer/DI API, Crystal Reports, SQL/HANA queries, optimización y upgrades.</td>
-                <td>Empresas en expansión que requieren trazabilidad multi-sociedad y analítica en tiempo real.</td>
-              </tr>
-              <tr data-db="sql">
-                <td>
-                  <div style="font-weight:700; color:#fff;">CONCAR</div>
-                  <div style="font-size:0.8rem; color:#94a3b8;">Contabilidad & Gestión</div>
-                </td>
-                <td>
-                  <span class="status-chip chip-sql">SQL Server</span>
-                </td>
-                <td>Contabilidad general, centros de costo, cuentas corrientes, libros y reportes tributarios.</td>
-                <td>Validación de consistencia, scripts de conciliación, migraciones de saldos y soporte de cierres.</td>
-                <td>Estudios contables y áreas financieras con alta exigencia en cierres mensuales y auditoría.</td>
-              </tr>
-              <tr data-db="sql">
-                <td>
-                  <div style="font-weight:700; color:#fff;">SISCONT</div>
-                  <div style="font-size:0.8rem; color:#94a3b8;">Sistema Contable</div>
-                </td>
-                <td>
-                  <span class="status-chip chip-sql">SQL Server</span>
-                </td>
-                <td>Registro contable, control de documentos, análisis de cuentas y estados financieros.</td>
-                <td>Mantenimiento de BD, respaldos/recuperación, exportación estructurada y resolución de incidencias.</td>
-                <td>Organizaciones que buscan continuidad operativa ágil y control fiscal confiable.</td>
-              </tr>
-              <tr data-db="sql">
-                <td>
-                  <div style="font-weight:700; color:#fff;">SARTSOFT</div>
-                  <div style="font-size:0.8rem; color:#94a3b8;">Gestión Empresarial</div>
-                </td>
-                <td>
-                  <span class="status-chip chip-sql">SQL Server</span>
-                </td>
-                <td>Procesos operativos, control comercial, almacenes y soporte administrativo.</td>
-                <td>Consultoría funcional, depuración de datos, reportes a medida y acompañamiento en cambios.</td>
-                <td>Equipos que necesitan estabilizar flujos diarios y reducir dependencia de soporte reactivo.</td>
-              </tr>
-            </tbody>
-          </table>
+Ordenamos el catálogo, las listas de precios y los descuentos, controlamos el stock por almacén y tienda, y ayudamos a reponer a tiempo para no perder ventas ni acumular mercadería sin rotación.">Ferretería</button>
+          <button type="button" aria-pressed="false" data-t="Alto volumen de pedidos, márgenes ajustados y entregas que no esperan.
+
+Integramos ventas, despacho y cobranza, gestionamos lotes y vencimientos, y damos visibilidad de la rentabilidad por cliente, canal y producto.">Consumo masivo</button>
+          <button type="button" aria-pressed="false" data-t="Tallas, colores y temporadas que multiplican la complejidad.
+
+Ayudamos a controlar variantes, consumo de telas e insumos, órdenes de producción, talleres externos y el costo real de cada colección.">Textil</button>
+          <button type="button" aria-pressed="false" data-t="Repuestos críticos y clientes que exigen respuesta rápida.
+
+Organizamos el inventario por código y número de serie, las órdenes de servicio, garantías e historial de atención, y la reposición de repuestos.">Automotriz</button>
+          <button type="button" aria-pressed="false" data-t="Cada merma y cada parada afectan el margen.
+
+Implementamos listas de materiales, planificación de necesidades, órdenes de fabricación y seguimiento de costos, consumos y tiempos frente a lo planificado.">Producción</button>
         </div>
+        <div class="panel" aria-live="polite">Miles de artículos, varias unidades de medida y precios que cambian seguido.
+
+Ordenamos el catálogo, las listas de precios y los descuentos, controlamos el stock por almacén y tienda, y ayudamos a reponer a tiempo para no perder ventas ni acumular mercadería sin rotación.</div>
       </div>
     </section>
 
-    <!-- ====================================================================
-         ALCANCE TÉCNICO Y FUNCIONAL
-         ==================================================================== -->
-    <section id="alcance" class="section-pad" style="background:rgba(13,21,36,0.45); border-top:1px solid rgba(148,163,184,0.1); border-bottom:1px solid rgba(148,163,184,0.1);">
-      <div class="container-exec">
-        <div style="max-width:44rem; margin-bottom:2.2rem;">
-          <span class="badge-pill">Doble Especialidad</span>
-          <h2 style="font-size:clamp(1.6rem, 3vw, 2.35rem); font-weight:800; margin:0.65rem 0 0.4rem;">Alcance Técnico y Funcional</h2>
-          <p style="color:#94a3b8; margin:0;">Cerramos la brecha entre la operación contable/comercial y la ingeniería de datos.</p>
-        </div>
+    <section id="servicios" class="section-pad tech-grid"><div class="container-exec"><h2 class="h2">Nuestros servicios</h2><p>Elija un servicio y lo llevamos al formulario de contacto.</p><div class="grid-3"><article class="glass-card svc"><h3>Implementación de ERP y sistemas de información</h3><p>Análisis, configuración, migración de datos, integraciones y salida en vivo.</p><button type="button" class="btn-secondary ask" data-s="Implementación de ERP y sistemas de información">Consultar este servicio</button></article><article class="glass-card svc"><h3>Administración y soporte que marca diferencia</h3><p>Atención funcional y técnica con seguimiento de cada caso y prevención de incidentes.</p><button type="button" class="btn-secondary ask" data-s="Administración y soporte que marca diferencia">Consultar este servicio</button></article><article class="glass-card svc"><h3>Desarrollos y módulos</h3><p>Módulos a medida, reportes, automatizaciones y conexiones con otros sistemas.</p><button type="button" class="btn-secondary ask" data-s="Desarrollos y módulos">Consultar este servicio</button></article><article class="glass-card svc"><h3>Administración de servidores</h3><p>Monitoreo, respaldos, seguridad, actualizaciones y rendimiento de SAP HANA y SQL.</p><button type="button" class="btn-secondary ask" data-s="Administración de servidores">Consultar este servicio</button></article><article class="glass-card svc"><h3>Auditorías y consultoría de TI</h3><p>Revisión de infraestructura, accesos, datos y procesos, con un plan de mejora priorizado.</p><button type="button" class="btn-secondary ask" data-s="Auditorías y consultoría de TI">Consultar este servicio</button></article><article class="glass-card svc" style="grid-column:1/-1"><h3>Capacitaciones completas en SAP Business One</h3><p>Formación práctica por rol, desde usuarios finales hasta administradores, en todos los módulos del ERP:</p><ul class="mods"><li>Gestión y parametrización</li><li>Finanzas</li><li>Oportunidades de venta (CRM)</li><li>Ventas – Clientes</li><li>Compras – Proveedores</li><li>Socios de negocios</li><li>Gestión de bancos</li><li>Inventario</li><li>Recursos</li><li>Producción</li><li>Planificación de necesidades (MRP)</li><li>Servicio</li><li>Recursos humanos</li><li>Gestión de proyectos</li><li>Informes y análisis</li></ul><button type="button" class="btn-secondary ask" data-s="Capacitación en SAP Business One">Consultar este servicio</button></article></div></div></section>
 
-        <div class="grid-3">
-          <article class="glass-card" style="padding:1.45rem;">
-            <div style="color:#67e8f9; font-weight:700; font-size:0.82rem; text-transform:uppercase;">01 · Despliegues y Migraciones</div>
-            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Implementación y Transición</h3>
-            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
-              <li>Levantamiento de procesos y parametrización inicial.</li>
-              <li>Migración controlada de maestros, saldos y anexos.</li>
-              <li>Pruebas UAT, capacitación clave y salida en vivo (Go-Live).</li>
-            </ul>
-          </article>
+    <section id="metodo" class="section-pad method"><div class="container-exec"><h2 class="h2">Cómo trabajamos</h2><div class="tabs" role="group" aria-label="Etapas"><button type="button" aria-pressed="true" data-t="Nos sumergimos en su negocio antes de hablar de tecnología.
 
-          <article class="glass-card" style="padding:1.45rem;">
-            <div style="color:#93c5fd; font-weight:700; font-size:0.82rem; text-transform:uppercase;">02 · BI, Reportes e Integraciones</div>
-            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Datos Confiables y Conectividad</h3>
-            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
-              <li>Consultas optimizadas en T-SQL y vistas/procedimientos HANA.</li>
-              <li>Layouts, tableros gerenciales y conciliaciones automáticas.</li>
-              <li>Integraciones con CRM, e-commerce, facturación o portales.</li>
-            </ul>
-          </article>
+• Reuniones con gerencia y usuarios clave.
+• Recorrido por procesos, áreas y sistemas actuales.
+• Definición de objetivos y prioridades.
 
-          <article class="glass-card" style="padding:1.45rem;">
-            <div style="color:#67e8f9; font-weight:700; font-size:0.82rem; text-transform:uppercase;">03 · Administración y SLA</div>
-            <h3 style="font-size:1.15rem; font-weight:700; margin:0.4rem 0 0.6rem;">Soporte Continuo y Tuning</h3>
-            <ul style="margin:0; padding-left:1.1rem; color:#cbd5e1; font-size:0.92rem; display:grid; gap:0.45rem;">
-              <li>Monitoreo de bloqueos, índices, planes de ejecución y espacio.</li>
-              <li>Políticas de respaldo, pruebas de restauración y hardening.</li>
-              <li>Acuerdos de nivel de servicio (SLA) por criticidad.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
+Entregable: mapa inicial de procesos y necesidades.">1. Descubrir</button><button type="button" aria-pressed="false" data-t="Encontramos la causa, no solo el síntoma.
 
-    <!-- ====================================================================
-         MODELOS DE OUTSOURCING
-         ==================================================================== -->
-    <section id="outsourcing" class="section-pad">
+• Revisión de procesos, datos, infraestructura y accesos.
+• Identificación de brechas, riesgos y reprocesos.
+• Priorización según impacto y esfuerzo.
+
+Entregable: informe de diagnóstico con hallazgos priorizados.">2. Diagnosticar</button><button type="button" aria-pressed="false" data-t="Convertimos los hallazgos en un plan concreto.
+
+• Solución recomendada y alternativas.
+• Alcance, cronograma, responsables e inversión.
+• Criterios para medir el resultado.
+
+Entregable: propuesta técnica y económica.">3. Proponer</button><button type="button" aria-pressed="false" data-t="Implementamos por etapas y con su equipo involucrado.
+
+• Parametrización, desarrollos y migración de datos.
+• Pruebas con usuarios y capacitación por rol.
+• Salida en vivo con acompañamiento cercano.
+
+Entregable: sistema operativo, probado y documentado.">4. Ejecutar</button><button type="button" aria-pressed="false" data-t="La puesta en marcha es el inicio de la relación.
+
+• Soporte funcional y técnico.
+• Monitoreo, respaldos y actualizaciones.
+• Revisiones periódicas y nuevas mejoras.
+
+Entregable: seguimiento de casos y plan de mejora continua.">5. Mantener</button></div><div class="panel" aria-live="polite">Nos sumergimos en su negocio antes de hablar de tecnología.
+
+• Reuniones con gerencia y usuarios clave.
+• Recorrido por procesos, áreas y sistemas actuales.
+• Definición de objetivos y prioridades.
+
+Entregable: mapa inicial de procesos y necesidades.</div></div></section>
+
+    <section id="reto" class="section-pad about"><div class="container-exec" style="max-width:860px"><h2 class="h2">¿Su empresa está creciendo más rápido que sus sistemas?</h2><p>Elija la situación que reconoce y vea cómo la abordamos.</p><details class="reto"><summary>La información llega tarde o no cuadra</summary><p>Unificamos ventas, compras, inventario y finanzas en SAP Business One, con una sola fuente de datos.</p></details><details class="reto"><summary>El stock del sistema no es el del almacén</summary><p>Revisamos procesos y movimientos, corregimos la causa y establecemos controles.</p></details><details class="reto"><summary>Todo depende de una sola persona</summary><p>Documentamos procesos, definimos roles y capacitamos al equipo.</p></details><details class="reto"><summary>No sabe si sus datos están protegidos</summary><p>Auditamos accesos, respaldos y continuidad, y entregamos un plan de acción.</p></details><details class="reto"><summary>Ya tiene SAP Business One, pero lo usa a medias</summary><p>Evaluamos su implementación y activamos lo que aporta valor a su operación.</p></details><p><a href="#contacto" class="btn-primary">Solicitar diagnóstico</a></p></div></section>
+
+<section id="outsourcing" class="section-pad">
       <div class="container-exec">
         <div style="max-width:46rem; margin-bottom:2.2rem;">
           <span class="badge-pill">Esquemas Flexibles</span>
@@ -549,7 +471,7 @@
             <div>
               <div style="font-size:0.8rem; color:#94a3b8; font-weight:700; text-transform:uppercase;">Continuidad Mensual</div>
               <h3 style="font-size:1.35rem; font-weight:800; margin:0.35rem 0 0.6rem;">Bolsa de Horas</h3>
-              <p style="color:#cbd5e1; font-size:0.93rem;">Ideal para soporte recurrente, mejoras evolutivas, reportes y refuerzo en cierres contables.</p>
+              <p style="color:#cbd5e1; font-size:0.93rem;">Ideal para soporte recurrente, mejoras evolutivas, reportes y refuerzo en cierres de mes.</p>
               <ul style="margin:1rem 0 1.5rem; padding-left:1.1rem; color:#94a3b8; font-size:0.9rem; display:grid; gap:0.45rem;">
                 <li>Priorización por SLA acordado.</li>
                 <li>Reporte mensual de horas y entregables.</li>
@@ -563,7 +485,7 @@
             <div>
               <div style="font-size:0.8rem; color:#67e8f9; font-weight:700; text-transform:uppercase;">Respuesta Puntual</div>
               <h3 style="font-size:1.35rem; font-weight:800; margin:0.35rem 0 0.6rem;">Soporte por Ticket</h3>
-              <p style="color:#cbd5e1; font-size:0.93rem;">Solución ágil para incidencias específicas, errores de contabilización, bloqueos SQL o consultas puntuales.</p>
+              <p style="color:#cbd5e1; font-size:0.93rem;">Solución ágil para incidencias específicas, errores de registro, bloqueos SQL o consultas puntuales.</p>
               <ul style="margin:1rem 0 1.5rem; padding-left:1.1rem; color:#94a3b8; font-size:0.9rem; display:grid; gap:0.45rem;">
                 <li>Sin compromiso mensual fijo.</li>
                 <li>Diagnóstico de causa raíz documentado.</li>
@@ -617,7 +539,7 @@
           <div class="glass-card" style="padding:1.35rem;">
             <div style="font-size:2rem; font-weight:800; color:#67e8f9;">2x</div>
             <div style="font-weight:700; margin-top:0.2rem;">Agilidad en cierres</div>
-            <div style="font-size:0.84rem; color:#94a3b8;">Conciliaciones estandarizadas en ERP contables.</div>
+            <div style="font-size:0.84rem; color:#94a3b8;">Conciliaciones estandarizadas en el ERP.</div>
           </div>
           <div class="glass-card" style="padding:1.35rem;">
             <div style="font-size:2rem; font-weight:800; color:#93c5fd;">0</div>
@@ -632,11 +554,7 @@
             <h3 style="font-size:1.08rem; font-weight:700; margin:0.3rem 0 0.45rem;">Depuración de cuellos de botella en operación multi-almacén</h3>
             <p style="margin:0; color:#cbd5e1; font-size:0.9rem;">Revisión de consultas pesadas, estandarización de add-ons/interfaces y validación de saldos para evitar bloqueos en horas pico.</p>
           </div>
-          <div class="glass-card" style="padding:1.35rem;">
-            <div style="font-size:0.78rem; color:#93c5fd; font-weight:700;">ESCENARIO REFERENCIAL · CONCAR / SISCONT / SARTSOFT</div>
-            <h3 style="font-size:1.08rem; font-weight:700; margin:0.3rem 0 0.45rem;">Estabilización de cierres y migración controlada sobre SQL Server</h3>
-            <p style="margin:0; color:#cbd5e1; font-size:0.9rem;">Checklist de integridad contable, scripts de conciliación auditables y plan de contingencia antes de ventanas de cierre.</p>
-          </div>
+          
         </div>
       </div>
     </section>
@@ -668,7 +586,7 @@
 
           <details class="faq-item">
             <summary>
-              <span>¿Cómo se protege la confidencialidad de la información contable y de BD?</span>
+              <span>¿Cómo se protege la confidencialidad de la información del negocio y de BD?</span>
               <span style="color:#67e8f9;">+</span>
             </summary>
             <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">Mediante NDA, accesos con principio de mínimo privilegio, trazabilidad de cambios y entornos de pruebas cuando el alcance lo requiere.</p>
@@ -679,7 +597,7 @@
               <span>¿Qué información conviene tener lista para cotizar?</span>
               <span style="color:#67e8f9;">+</span>
             </summary>
-            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">ERP actual, versión y motor (SQL Server o HANA), número aproximado de usuarios, urgencia y si busca soporte continuo o proyecto puntual.</p>
+            <p style="margin:0.75rem 0 0; color:#cbd5e1; font-size:0.92rem;">ERP actual, versión y motor (SQL o HANA), número aproximado de usuarios, urgencia y si busca soporte continuo o proyecto puntual.</p>
           </details>
         </div>
       </div>
@@ -693,20 +611,17 @@
         <div class="grid-2" style="gap:1.8rem; align-items:start;">
           <div>
             <span class="badge-pill">Contacto Directo</span>
-            <h2 style="font-size:clamp(1.6rem, 3vw, 2.3rem); font-weight:800; margin:0.65rem 0 0.5rem;">Cuéntenos su entorno ERP</h2>
+            <h2 style="font-size:clamp(1.6rem, 3vw, 2.3rem); font-weight:800; margin:0.65rem 0 0.5rem;">Cuéntenos qué necesita</h2>
             <p style="color:#cbd5e1; margin:0 0 1.4rem;">Complete los datos clave para armar un resumen estructurado, enviarlo por correo o abrir WhatsApp con el requerimiento listo.</p>
 
             <div class="glass-card" style="padding:1.25rem; display:grid; gap:0.75rem; font-size:0.9rem;">
               <div>
                 <span style="color:#94a3b8;">Correo de contacto:</span><br />
-                <a id="mailLink" href="mailto:johnaderlym@gmail.com?subject=Consulta%20ERP%20y%20Outsourcing" style="color:#67e8f9; font-weight:600;">johnaderlym@gmail.com</a>
+                <a id="mailLink" href="mailto:systemsadpartners@gmail.com?subject=Consulta%20ERP%20y%20Outsourcing" style="color:#67e8f9; font-weight:600;">systemsadpartners@gmail.com</a>
               </div>
               <div>
                 <span style="color:#94a3b8;">Canal rápido:</span><br />
                 <a id="waLink" href="https://wa.me/51991112616?text=Hola%2C%20quisiera%20evaluar%20servicios%20de%20consultor%C3%ADa%20ERP." target="_blank" rel="noopener noreferrer" style="color:#93c5fd; font-weight:600;">WhatsApp Directo: +51 991 112 616</a>
-              </div>
-              <div style="padding-top:0.45rem; border-top:1px solid rgba(148,163,184,0.14); font-size:0.82rem; color:#94a3b8;">
-                <strong>Alojamiento gratuito recomendado:</strong> Publique este archivo único como <code>index.html</code> en <strong>GitHub Pages</strong> o <strong>Cloudflare Pages</strong> sin costos de servidor ni base de datos.
               </div>
             </div>
           </div>
@@ -718,14 +633,8 @@
                 <input id="nombre" name="nombre" type="text" required placeholder="Ej. Valeria Mendoza · Grupo Norte" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);" />
               </div>
               <div>
-                <label for="erp" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Sistema ERP principal</label>
-                <select id="erp" name="erp" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);">
-                  <option value="SAP Business One">SAP Business One</option>
-                  <option value="CONCAR">CONCAR</option>
-                  <option value="SISCONT">SISCONT</option>
-                  <option value="SARTSOFT">SARTSOFT</option>
-                  <option value="Entorno mixto (varios ERP)">Entorno mixto (varios ERP)</option>
-                </select>
+                <label for="erp" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Servicio de interés</label>
+                <select id="erp" name="erp" style="width:100%;padding:.7rem;border-radius:.6rem;background:#0d1524;border:1px solid #334155"><option>Implementación de SAP Business One</option><option>Soporte SAP Business One</option><option>Auditoría de TI</option><option>Consultoría de sistemas</option><option>Capacitación</option></select>
               </div>
             </div>
 
@@ -733,9 +642,9 @@
               <div>
                 <label for="bd" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Base de datos</label>
                 <select id="bd" name="bd" style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25);">
-                  <option value="SQL Server">SQL Server</option>
+                  <option value="SQL">SQL</option>
                   <option value="SAP HANA">SAP HANA</option>
-                  <option value="SQL Server + SAP HANA">SQL Server + SAP HANA</option>
+                  <option value="SQL + SAP HANA">SQL + SAP HANA</option>
                   <option value="Por confirmar">Por confirmar</option>
                 </select>
               </div>
@@ -751,7 +660,7 @@
 
             <div>
               <label for="detalle" style="display:block; font-size:0.84rem; font-weight:600; margin-bottom:0.3rem;">Necesidad técnica o funcional *</label>
-              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej. Optimización de consultas, migración de servidor, soporte en cierres contables o integración..." style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25); resize:vertical;"></textarea>
+              <textarea id="detalle" name="detalle" rows="3" required placeholder="Ej. Optimización de consultas, migración de servidor, soporte en cierres de mes o integración..." style="width:100%; padding:0.7rem 0.85rem; border-radius:0.65rem; background:#070b14; border:1px solid rgba(148,163,184,0.25); resize:vertical;"></textarea>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
@@ -772,7 +681,7 @@
        ====================================================================== -->
   <footer style="border-top:1px solid rgba(148,163,184,0.14); padding:1.6rem 0; background:#050810;">
     <div class="container-exec flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; font-size:0.82rem; color:#94a3b8;">
-      <div>ERP Core Consulting · SAP Business One, CONCAR, SISCONT, SARTSOFT · SQL Server &amp; SAP HANA</div>
+      <div>Systems AD Partners · Consultoría, auditoría de TI y SAP Business One</div>
       <div>Hosting estático recomendado: GitHub Pages / Cloudflare Pages (sin costo base)</div>
     </div>
   </footer>
@@ -786,7 +695,7 @@
 
       // Configuración editable del consultor
       const CONTACT_CONFIG = {
-        email: 'johnaderlym@gmail.com',
+        email: 'systemsadpartners@gmail.com',
         whatsappNumber: '51991112616' // Formato internacional sin '+' ni espacios
       };
 
@@ -871,7 +780,7 @@
         return [
           'SOLICITUD DE CONSULTORÍA / OUTSOURCING ERP',
           'Contacto: ' + nombre,
-          'ERP: ' + erp,
+          'Servicio: ' + erp,
           'Base de datos: ' + bd,
           'Modelo: ' + modelo,
           'Detalle: ' + detalle
@@ -913,7 +822,7 @@
       const heroCopyBtn = document.getElementById('heroCopyBtn');
       if (heroCopyBtn) {
         heroCopyBtn.addEventListener('click', function () {
-          copyTextSafe('Consulta ERP & Outsourcing: SAP Business One, CONCAR, SISCONT, SARTSOFT sobre SQL Server / SAP HANA.');
+          copyTextSafe('Consulta: SAP Business One y auditoría de TI.');
         });
       }
 
@@ -961,5 +870,17 @@
       }
     })();
   </script>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+  var g=b.parentNode;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  g.nextElementSibling.textContent=b.dataset.t;});});
+document.querySelectorAll('.ask').forEach(function(b){b.addEventListener('click',function(){
+  var d=document.getElementById('detalle');d.value='Me interesa: '+b.dataset.s+'. ';
+  document.getElementById('contacto').scrollIntoView();d.focus({preventScroll:true});});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)document.querySelectorAll('.nav-desk a:not(.btn-primary)').forEach(function(a){
+    a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');});});},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('section[id]').forEach(function(x){io.observe(x)});}
+</script>
 </body>
 </html>
